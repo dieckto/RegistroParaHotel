@@ -12,12 +12,13 @@ from datetime import datetime
 import calendar
 
 class ReservationUI:
-    def __init__(self, root, rooms, clients, cost=None):
+    def __init__(self, root, rooms, clients, cost=None, goBackCallback=None):
         self.root = root
         self.root.title("Sistema de Reservaciones - Hotel")
         self.root.geometry("750x750")
         self.root.configure(bg='#f0f0f0')
         self.root.resizable(True, True)
+        self.goBack= goBackCallback
         self.cost= cost
         self.rooms = rooms if rooms is not None else []
         self.clients = clients if clients is not None else []
@@ -26,6 +27,9 @@ class ReservationUI:
         self._build_indexes()
 
         self.create_widgets()
+
+    
+
 
     def create_widgets(self):
         # === ENCABEZADO ===
@@ -251,6 +255,22 @@ class ReservationUI:
         )
         cancel_btn.pack(side='left', padx=10, pady=10)
 
+        # Botón Volver al Inicio
+        back_btn = tk.Button(
+            button_frame,
+            text="🏠 Volver al Inicio",
+            font=('Arial', 12, 'bold'),
+            bg='#3498db',
+            fg='white',
+            padx=15,
+            pady=8,
+            cursor='hand2',
+            relief='raised',
+            bd=2,
+            command=self.goBack
+        )
+        back_btn.pack(side='left', padx=10, pady=10)
+
 
 
     def _build_display_map(self, items, formatter):
@@ -328,7 +348,9 @@ class ReservationUI:
 
             #resetear mensaje de costo
             self.cost_label.config(text="Seleccione habitación y fechas para calcular costo", fg='#666')
-
+        elif event == "🏠 Volver al Inicio":
+            if self.goBack:
+                self.goBack()   
         elif event == "✅ Crear Reservación":
             self.cost = calculateCost(
                 month_arrive=int(self.month_arrive_var.get().split(" - ")[0]),
