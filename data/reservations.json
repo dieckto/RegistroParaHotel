@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "habitacion": 1,
+        "cliente": 3,
+        "year": 2025,
+        "dayArrive": 5,
+        "monthArrive": 9,
+        "dayLeave": 9,
+        "monthLeave": 9,
+        "dateReservation": "5/9/2025 12:00 - 9/9/2025 12:00",
+        "cost": 600
+    }
+]
